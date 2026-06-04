@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Digital Product Idea Generator | AI Creator Income Lab</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ── Reset ── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* ── Tokens ── */
+    :root {
+      --green:       #3A5241;
+      --green-dark:  #2C3E2F;
+      --green-light: #4A6651;
+      --gold:        #C9A163;
+      --gold-light:  #D4AE7A;
+      --cream:       #EDE8DC;
+      --cream-dark:  #E0D9CA;
+      --white:       #FFFFFF;
+      --text:        #2A2A1A;
+      --text-muted:  #7A7567;
+      --border:      #D8D2C4;
+      --shadow:      rgba(58,82,65,0.10);
+    }
+
+    /* ── Base ── */
+    body {
+      background: var(--cream);
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Hero header ── */
+    .hero {
+      background: var(--green);
+      padding: 32px 24px 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 60% 0%, rgba(201,161,99,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(201,161,99,0.45);
+      border-radius: 999px;
+      padding: 6px 18px;
+      font-size: 0.68rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 22px;
+      animation: fadeDown 0.6s ease both;
+    }
+
+    .brand-badge .spark { color: var(--gold); font-size: 0.75rem; }
+
+    .hero h1 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 3rem;
+      font-weight: 300;
+      letter-spacing: 0.02em;
+      color: #fff;
+      line-height: 1.15;
+      animation: fadeDown 0.7s ease 0.1s both;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      font-weight: 300;
+      color: var(--gold);
+      display: block;
+    }
+
+    .hero-divider {
+      width: 36px;
+      height: 2px;
+      background: var(--gold);
+      margin: 14px auto;
+      border-radius: 2px;
+      animation: fadeDown 0.7s ease 0.2s both;
+    }
+
+    .hero p {
+      color: rgba(255,255,255,0.70);
+      font-size: 0.92rem;
+      line-height: 1.65;
+      max-width: 340px;
+      margin: 0 auto;
+      animation: fadeDown 0.7s ease 0.25s both;
+    }
+
+    /* ── Main content ── */
+    .main {
+      max-width: 660px;
+      margin: 0 auto;
+      padding: 36px 20px 48px;
+    }
+
+    /* ── Step heading ── */
+    .step-heading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-heading h2 {
+      font-family: "DM Sans", sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* ── Card ── */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 14px var(--shadow);
+      transition: box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      box-shadow: 0 6px 24px rgba(58,82,65,0.14);
+    }
+
+    /* ── Labels & inputs ── */
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 0.70rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    input, select {
+      width: 100%;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 13px;
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(58,82,65,0.08);
+    }
+
+    input::placeholder { color: #B0AA9E; }
+    select option { background: var(--white); }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    /* ── Format chips ── */
+    .fmt-label {
+      font-size: 0.70rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--green);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .fmt-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .fmt-chip {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 15px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.15s;
+      user-select: none;
+      color: var(--text-muted);
+    }
+
+    .fmt-chip:hover {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .fmt-chip.on {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+
+    .fmt-chip:active { transform: scale(0.95); }
+
+    /* ── Generate button ── */
+    .btn-wrap {
+      position: relative;
+      max-width: 660px;
+      margin: 0 auto 28px;
+    }
+
+    .btn {
+      width: 100%;
+      display: block;
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 16px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.2rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.25s, transform 0.15s, box-shadow 0.25s;
+      box-shadow: 0 4px 16px rgba(58,82,65,0.25);
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+      animation: shimmer 2.4s infinite;
+    }
+
+    .btn:hover {
+      background: var(--green-light);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 22px rgba(58,82,65,0.30);
+    }
+
+    .btn:active { transform: translateY(0); }
+
+    /* ── Results ── */
+    .results { max-width: 660px; margin: 0 auto; }
+
+    .results-heading {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.8rem;
+      font-weight: 300;
+      letter-spacing: 0.03em;
+      color: var(--green);
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    .results-sub {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-bottom: 22px;
+    }
+
+    /* ── Idea cards ── */
+    .idea-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 10px var(--shadow);
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.45s ease, transform 0.45s ease, box-shadow 0.25s ease;
+    }
+
+    .idea-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .idea-card:hover {
+      box-shadow: 0 8px 28px rgba(58,82,65,0.13);
+      transform: translateY(-2px);
+    }
+
+    .idea-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .idea-name {
+      font-family: "Playfair Display", serif;
+      font-size: 1.05rem;
+      line-height: 1.45;
+      flex: 1;
+      color: var(--text);
+    }
+
+    .fmt-badge {
+      font-size: 0.63rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(58,82,65,0.08);
+      color: var(--green);
+      border: 1px solid rgba(58,82,65,0.18);
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 3px;
+      letter-spacing: 0.03em;
+    }
+
+    .idea-desc {
+      font-size: 0.85rem;
+      line-height: 1.7;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .idea-meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .meta-pill {
+      font-size: 0.70rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .price-pill {
+      background: rgba(201,161,99,0.12);
+      color: #8A6530;
+      border: 1px solid rgba(201,161,99,0.30);
+    }
+
+    .diff-pill {
+      background: rgba(58,82,65,0.08);
+      color: var(--green);
+      border: 1px solid rgba(58,82,65,0.18);
+    }
+
+    .time-pill {
+      background: rgba(59,130,246,0.08);
+      color: #2563eb;
+      border: 1px solid rgba(59,130,246,0.18);
+    }
+
+    .copy-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.72rem;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+
+    .copy-btn:hover, .copy-btn.done {
+      border-color: var(--green);
+      color: var(--green);
+      background: rgba(58,82,65,0.05);
+    }
+
+    /* ── Bottom action buttons ── */
+    .regen-btn {
+      width: 100%;
+      display: block;
+      margin: 6px auto 8px;
+      background: transparent;
+      border: 1.5px solid var(--green);
+      color: var(--green);
+      border-radius: 10px;
+      padding: 13px;
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, transform 0.15s;
+    }
+
+    .regen-btn:hover {
+      background: var(--green);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .back-btn {
+      width: 100%;
+      display: block;
+      margin: 0 auto 8px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .back-btn:hover {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--cream-dark);
+      padding: 20px 16px;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .footer-item {
+      font-size: 0.68rem;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .footer-item .spark { color: var(--gold); }
+
+    footer .divider {
+      width: 1px;
+      height: 12px;
+      background: var(--border);
+    }
+
+    /* ── Animations ── */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes shimmer {
+      0%   { left: -100%; }
+      100% { left: 160%; }
+    }
+
+    @keyframes chipPop {
+      0%   { transform: scale(1); }
+      40%  { transform: scale(0.92); }
+      100% { transform: scale(1); }
+    }
+
+    .section-animate {
+      opacity: 0;
+      animation: fadeUp 0.55s ease forwards;
+    }
+
+    /* stagger delays for form sections */
+    .s1 { animation-delay: 0.05s; }
+    .s2 { animation-delay: 0.15s; }
+    .s3 { animation-delay: 0.25s; }
+
+    /* ── Loading spinner on generate ── */
+    .btn.loading {
+      pointer-events: none;
+    }
+
+    .btn.loading::after {
+      content: '';
+      display: inline-block;
+      width: 14px; height: 14px;
+      border: 2px solid rgba(255,255,255,0.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      margin-left: 10px;
+      vertical-align: middle;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ── Cursor glow (Stripe trick) ── */
+    #cursor-glow {
+      position: fixed;
+      top: 0; left: 0;
+      width: 700px; height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle at center,
+        rgba(201,161,99,0.38) 0%,
+        rgba(58,82,65,0.18)   35%,
+        transparent           70%
+      );
+      filter: blur(90px);
+      pointer-events: none;
+      z-index: 9999;
+      will-change: transform;
+      mix-blend-mode: multiply;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 480px) {
+      .row { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 2rem; }
+      #cursor-glow { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Cursor glow ── -->
+  <div id="cursor-glow" aria-hidden="true"></div>
+
+  <!-- ── Hero ── -->
+  <div class="hero">
+    <div class="brand-badge">
+      <span class="spark">✦</span> AI Creator Income Lab <span class="spark">✦</span>
+    </div>
+    <h1>Digital Product Idea <em>Generator</em></h1>
+    <div class="hero-divider"></div>
+    <p>Get ready-to-build product ideas with prices and timelines</p>
+  </div>
+
+  <!-- ── Form ── -->
+  <div class="main" id="formArea">
+
+    <!-- Step 1 -->
+    <div class="section-animate s1">
+      <div class="step-heading">
+        <div class="step-num">1</div>
+        <h2>Your Expertise &amp; Audience</h2>
+      </div>
+      <div class="card">
+        <label>Your expertise or skill</label>
+        <input id="niche" type="text" placeholder="e.g. social media marketing, bookkeeping, fitness coaching">
+        <label>Your target audience</label>
+        <input id="audience" type="text" placeholder="e.g. female entrepreneurs, new moms, freelancers">
+        <div class="row">
+          <div>
+            <label>Audience's #1 problem</label>
+            <input id="problem" type="text" placeholder="e.g. no time, no clients, overwhelmed">
+          </div>
+          <div>
+            <label>Price Tier</label>
+            <select id="tier">
+              <option value="low">Low Ticket ($7–$47)</option>
+              <option value="mid" selected>Mid Ticket ($47–$297)</option>
+              <option value="high">High Ticket ($297–$997)</option>
+              <option value="mix">Mix of all tiers</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="section-animate s2">
+      <div class="step-heading">
+        <div class="step-num">2</div>
+        <h2>Product Formats to Include</h2>
+      </div>
+      <div class="card">
+        <div class="fmt-label">Select the types you want (tap to toggle)</div>
+        <div class="fmt-grid" id="fmtChips">
+          <div class="fmt-chip on" data-id="template">📋 Template Pack</div>
+          <div class="fmt-chip on" data-id="ebook">📖 Ebook / Guide</div>
+          <div class="fmt-chip on" data-id="course">🎬 Mini Course</div>
+          <div class="fmt-chip on" data-id="swipe">✍️ Swipe File</div>
+          <div class="fmt-chip on" data-id="challenge">🏆 Challenge</div>
+          <div class="fmt-chip on" data-id="toolkit">🧰 Toolkit / Bundle</div>
+          <div class="fmt-chip on" data-id="workshop">🎙 Workshop</div>
+          <div class="fmt-chip on" data-id="planner">📅 Planner / Tracker</div>
+          <div class="fmt-chip on" data-id="checklist">✅ Checklist / Framework</div>
+          <div class="fmt-chip on" data-id="membership">💎 Membership</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3: CTA -->
+    <div class="section-animate s3">
+      <div class="btn-wrap">
+        <button class="btn" id="generateBtn">✦ Generate My Product Ideas</button>
+      </div>
+    </div>
+
+  </div><!-- /main -->
+
+  <!-- ── Results ── -->
+  <div class="main results" id="results" style="display:none">
+    <p class="results-heading">Your Product Ideas</p>
+    <p class="results-sub">8 ready-to-build ideas tailored to your niche</p>
+    <div id="ideaCards"></div>
+    <button class="regen-btn" id="regenBtn">↻ Regenerate Ideas</button>
+    <button class="back-btn" id="backBtn">← Edit My Inputs</button>
+  </div>
+
+  <!-- ── Footer ── -->
+  <footer>
+    <span class="footer-item"><span class="spark">✦</span> AI Creator Income Lab</span>
+  </footer>
+
+  <script>
+    // ── Chip toggle with pop animation ───────────────────────────────────────
+    document.querySelectorAll('.fmt-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        chip.classList.toggle('on');
+        chip.style.animation = 'none';
+        chip.offsetHeight; // reflow
+        chip.style.animation = 'chipPop 0.25s ease';
+      });
+    });
+
+    // ── Helpers ─────────────────────────────────────────────────────────────
+    function rand(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+    function cap(str)  { return str.charAt(0).toUpperCase() + str.slice(1); }
+
+    const PRICE_RANGES = {
+      low:  { min: 7,   max: 47  },
+      mid:  { min: 47,  max: 297 },
+      high: { min: 297, max: 997 },
+    };
+
+    function pickPrice(tier) {
+      const tiers = tier === 'mix'
+        ? [PRICE_RANGES.low, PRICE_RANGES.mid, PRICE_RANGES.high]
+        : [PRICE_RANGES[tier]];
+      const t = rand(tiers);
+      const raw = Math.round(Math.random() * (t.max - t.min) + t.min);
+      const nice = raw < 50  ? (Math.round(raw / 7) * 7 || 7)
+                 : raw < 100 ? Math.round(raw / 10) * 10
+                 :             Math.round(raw / 25) * 25;
+      return `$${Math.max(nice, t.min)}`;
+    }
+
+    const FORMAT_META = {
+      template:   { label: 'Template Pack',        diff: ['Beginner','Beginner','Intermediate'], time: ['1–2 days','2–3 days','3–5 days'] },
+      ebook:      { label: 'Ebook / Guide',         diff: ['Beginner','Intermediate'],            time: ['3–5 days','1 week'] },
+      course:     { label: 'Mini Course',           diff: ['Intermediate','Intermediate','Advanced'], time: ['1–2 weeks','2–3 weeks'] },
+      swipe:      { label: 'Swipe File',            diff: ['Beginner'],                           time: ['1–2 days'] },
+      challenge:  { label: 'Challenge',             diff: ['Intermediate'],                       time: ['1–2 weeks'] },
+      toolkit:    { label: 'Toolkit / Bundle',      diff: ['Intermediate','Advanced'],             time: ['1–2 weeks','2–3 weeks'] },
+      workshop:   { label: 'Live Workshop',         diff: ['Intermediate'],                       time: ['3–5 days prep'] },
+      planner:    { label: 'Planner / Tracker',     diff: ['Beginner','Beginner','Intermediate'], time: ['2–3 days','3–5 days'] },
+      checklist:  { label: 'Checklist / Framework', diff: ['Beginner'],                           time: ['1–2 days'] },
+      membership: { label: 'Membership',            diff: ['Advanced'],                           time: ['2–4 weeks'] },
+    };
+
+    function buildPool(niche, audience, problem) {
+      const n = cap(niche), a = cap(audience), p = cap(problem);
+      return {
+        template: [
+          { name: `The ${n} Starter Kit: Done-for-You Templates for ${a}`, desc: `A plug-and-play collection of templates that help ${a.toLowerCase()} get past "${p.toLowerCase()}" fast. Covers the most repetitive tasks in ${niche.toLowerCase()} so they can skip the blank page and start executing immediately.` },
+          { name: `${n} Content Templates for ${a} Who Are Tired of Starting from Scratch`, desc: `Ready-to-use templates designed for ${a.toLowerCase()} dealing with ${p.toLowerCase()}. Each template is fully editable and built around real-world ${niche.toLowerCase()} scenarios.` },
+          { name: `The Plug-and-Play ${n} Template Vault`, desc: `A curated bundle of fill-in-the-blank templates that make ${niche.toLowerCase()} effortless for ${a.toLowerCase()}. Ideal for those who know what they want but struggle with ${p.toLowerCase()}.` },
+        ],
+        ebook: [
+          { name: `${n} Simplified: The No-Overwhelm Guide for ${a}`, desc: `A practical, straight-to-the-point guide walking ${a.toLowerCase()} through ${niche.toLowerCase()} — even when they're dealing with ${p.toLowerCase()}. Written in plain language with actionable steps on every page.` },
+          { name: `From ${p} to Momentum: A ${n} Roadmap for ${a}`, desc: `This ebook helps ${a.toLowerCase()} move from stuck to strategic. It addresses the root of "${p.toLowerCase()}" head-on and gives a clear ${niche.toLowerCase()} framework to follow.` },
+          { name: `The ${a} ${n} Blueprint`, desc: `A comprehensive digital guide covering the exact ${niche.toLowerCase()} strategies that work for ${a.toLowerCase()}. Includes frameworks, examples, and quick-start checklists for every chapter.` },
+        ],
+        course: [
+          { name: `${n} Accelerator: A Mini Course for ${a}`, desc: `A focused video course that takes ${a.toLowerCase()} from confused to confident with ${niche.toLowerCase()}. Each module tackles a common roadblock — starting with "${p.toLowerCase()}" — and ends with a clear action step.` },
+          { name: `The ${a} ${n} System (Step-by-Step Mini Course)`, desc: `5–7 short video lessons that walk ${a.toLowerCase()} through a repeatable ${niche.toLowerCase()} system. Designed for people with ${p.toLowerCase()} — lessons are under 15 minutes each.` },
+          { name: `${n} Mastery for ${a}: From Zero to Results`, desc: `A structured mini course covering the fundamentals of ${niche.toLowerCase()} specifically through the lens of what ${a.toLowerCase()} face. Solves "${p.toLowerCase()}" by building real skills session by session.` },
+        ],
+        swipe: [
+          { name: `The ${n} Swipe File: 50+ Proven Scripts & Prompts for ${a}`, desc: `A ready-to-steal collection of proven copy, scripts, prompts, and examples for ${a.toLowerCase()} in ${niche.toLowerCase()}. Eliminates ${p.toLowerCase()} by giving them the exact words to use.` },
+          { name: `Steal These: ${n} Scripts That Work for ${a}`, desc: `Curated real-world examples, email scripts, captions, and frameworks for ${a.toLowerCase()}. Everything is editable — just swap in your details and go.` },
+        ],
+        challenge: [
+          { name: `The 5-Day ${n} Challenge for ${a}`, desc: `A structured 5-day challenge that guides ${a.toLowerCase()} through one focused ${niche.toLowerCase()} action per day. Built for people dealing with ${p.toLowerCase()} — small wins every day build momentum fast.` },
+          { name: `${n} in 7 Days: A Live Challenge for ${a} Ready to Take Action`, desc: `A community-based challenge with daily prompts, accountability, and coaching calls. ${a} move through a proven ${niche.toLowerCase()} framework together and finally get past ${p.toLowerCase()}.` },
+        ],
+        toolkit: [
+          { name: `The Ultimate ${n} Toolkit for ${a}`, desc: `An all-in-one bundle including templates, checklists, a mini guide, and swipe files — everything a ${a.toLowerCase()} needs to execute ${niche.toLowerCase()} without ${p.toLowerCase()} holding them back.` },
+          { name: `${a}'s ${n} Starter Bundle`, desc: `A curated resource bundle combining the most useful ${niche.toLowerCase()} assets for ${a.toLowerCase()}. Each piece is designed to save time and eliminate the friction of ${p.toLowerCase()}.` },
+        ],
+        workshop: [
+          { name: `Live ${n} Workshop for ${a}: Get It Done in 90 Minutes`, desc: `A focused live workshop where ${a.toLowerCase()} complete a key ${niche.toLowerCase()} task with you in real time. Perfect for people stuck on ${p.toLowerCase()} — they leave with something finished.` },
+          { name: `The ${a} ${n} Intensive: A Virtual Workshop`, desc: `An interactive workshop where attendees work through a specific ${niche.toLowerCase()} challenge together. Replay included. Turns "${p.toLowerCase()}" into a solved problem by the end of the session.` },
+        ],
+        planner: [
+          { name: `The ${n} Planner for ${a}: Your 30-Day Roadmap`, desc: `A beautifully structured digital planner that helps ${a.toLowerCase()} stay consistent with ${niche.toLowerCase()}. Built around the reality of ${p.toLowerCase()} — simple daily and weekly layouts that don't overwhelm.` },
+          { name: `${a}'s ${n} Goal Tracker & Action Planner`, desc: `A digital tracker combining goal setting, progress tracking, and daily action prompts for ${niche.toLowerCase()}. Helps ${a.toLowerCase()} build momentum even when ${p.toLowerCase()} is a constant struggle.` },
+        ],
+        checklist: [
+          { name: `The ${n} Checklist System for ${a}`, desc: `A no-fluff checklist framework that helps ${a.toLowerCase()} execute ${niche.toLowerCase()} consistently without missing steps. Designed for people who struggle with ${p.toLowerCase()} — just follow the list.` },
+          { name: `${n} Done Right: A Framework Checklist for ${a}`, desc: `A step-by-step checklist walking ${a.toLowerCase()} through the full ${niche.toLowerCase()} process. Eliminates decision fatigue and the paralysis that comes from ${p.toLowerCase()}.` },
+        ],
+        membership: [
+          { name: `The ${a} ${n} Collective: Monthly Membership`, desc: `A recurring membership giving ${a.toLowerCase()} ongoing access to ${niche.toLowerCase()} resources, templates, live calls, and community. Solves ${p.toLowerCase()} by delivering fresh tools and accountability every month.` },
+          { name: `${n} Inner Circle for ${a}: Monthly Coaching & Resources`, desc: `A membership community where ${a.toLowerCase()} get monthly ${niche.toLowerCase()} training, new templates, hot-seat coaching, and peer support — designed for those battling ${p.toLowerCase()}.` },
+        ],
+      };
+    }
+
+    // ── Generate ─────────────────────────────────────────────────────────────
+    function generate() {
+      const niche    = document.getElementById('niche').value.trim()    || 'your expertise';
+      const audience = document.getElementById('audience').value.trim() || 'your audience';
+      const problem  = document.getElementById('problem').value.trim()  || 'their biggest challenge';
+      const tier     = document.getElementById('tier').value;
+
+      const activeFormats = [...document.querySelectorAll('.fmt-chip.on')].map(c => c.dataset.id);
+      if (!activeFormats.length) { alert('Please select at least one product format.'); return; }
+
+      const btn = document.getElementById('generateBtn');
+      btn.classList.add('loading');
+      btn.textContent = '✦ Generating Ideas';
+
+      setTimeout(() => {
+        btn.classList.remove('loading');
+        btn.textContent = '✦ Generate My Product Ideas';
+
+        const allIdeas = buildPool(niche, audience, problem);
+        let pool = [];
+        activeFormats.forEach(fmt => {
+          if (allIdeas[fmt]) allIdeas[fmt].forEach(idea => pool.push({ ...idea, fmt }));
+        });
+
+        // Shuffle
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+
+        // Pick 8 (one per format first, then fill)
+        const chosen = [], usedFmts = {};
+        pool.forEach(idea => { if (chosen.length < 8 && !usedFmts[idea.fmt]) { chosen.push(idea); usedFmts[idea.fmt] = 1; } });
+        pool.forEach(idea => { if (chosen.length < 8 && !chosen.includes(idea)) chosen.push(idea); });
+
+        const container = document.getElementById('ideaCards');
+        container.innerHTML = '';
+
+        chosen.forEach((idea, i) => {
+          const meta  = FORMAT_META[idea.fmt];
+          const price = pickPrice(tier);
+          const diff  = rand(meta.diff);
+          const time  = rand(meta.time);
+
+          const card = document.createElement('div');
+          card.className = 'idea-card';
+          card.innerHTML = `
+            <div class="idea-top">
+              <div class="idea-name">${idea.name}</div>
+              <span class="fmt-badge">${meta.label}</span>
+            </div>
+            <p class="idea-desc">${idea.desc}</p>
+            <div class="idea-meta">
+              <span class="meta-pill price-pill">💰 ${price}</span>
+              <span class="meta-pill diff-pill">⚡ ${diff}</span>
+              <span class="meta-pill time-pill">⏱ ${time} to build</span>
+            </div>
+            <button class="copy-btn" data-idx="${i}">Copy Idea</button>
+          `;
+          container.appendChild(card);
+
+          // Stagger the reveal
+          setTimeout(() => card.classList.add('visible'), i * 70 + 50);
+        });
+
+        // Copy buttons
+        container.querySelectorAll('.copy-btn').forEach((btn, i) => {
+          btn.addEventListener('click', () => {
+            const c = chosen[i];
+            const text = `${c.name}\n\nFormat: ${FORMAT_META[c.fmt].label}\n\n${c.desc}`;
+            navigator.clipboard.writeText(text).then(() => {
+              btn.textContent = '✓ Copied!';
+              btn.classList.add('done');
+              setTimeout(() => { btn.textContent = 'Copy Idea'; btn.classList.remove('done'); }, 2000);
+            });
+          });
+        });
+
+        document.getElementById('formArea').style.display = 'none';
+        document.getElementById('results').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 800); // brief loading delay for effect
+    }
+
+    document.getElementById('generateBtn').addEventListener('click', generate);
+    document.getElementById('regenBtn').addEventListener('click', generate);
+    document.getElementById('backBtn').addEventListener('click', () => {
+      document.getElementById('results').style.display = 'none';
+      document.getElementById('formArea').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // ── Stripe cursor glow (0.08 lerp) ──────────────────────────────────────
+    (function () {
+      const glow   = document.getElementById('cursor-glow');
+      const HALF   = 350; // half of 700px blob
+      const LERP   = 0.08;
+
+      // Start the blob centred in the viewport so it fades in gracefully
+      let cx = window.innerWidth  / 2;
+      let cy = window.innerHeight / 2;
+      let tx = cx;
+      let ty = cy;
+
+      // Track real cursor position
+      document.addEventListener('mousemove', e => {
+        tx = e.clientX;
+        ty = e.clientY;
+      });
+
+      // On touch screens, follow touch
+      document.addEventListener('touchmove', e => {
+        tx = e.touches[0].clientX;
+        ty = e.touches[0].clientY;
+      }, { passive: true });
+
+      function tick() {
+        // Lerp current toward target — never quite catches up
+        cx += (tx - cx) * LERP;
+        cy += (ty - cy) * LERP;
+
+        // Translate so the blob is centred on the interpolated position
+        glow.style.transform = `translate3d(${cx - HALF}px, ${cy - HALF}px, 0)`;
+
+        requestAnimationFrame(tick);
+      }
+
+      tick();
+    })();
+  </script>
+</body>
+</html>
